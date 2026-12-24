@@ -1,0 +1,24 @@
+{
+  "name": "Clinical Note Builder",
+  "short_name": "Note Builder",
+  "description": "Fast, checkbox-driven clinical notes with offline support",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7fb",
+  "theme_color": "#123653",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23123653'/%3E%3Crect x='46' y='34' width='100' height='124' rx='12' fill='%23ffffff'/%3E%3Crect x='64' y='62' width='64' height='10' rx='5' fill='%231262a0'/%3E%3Crect x='64' y='86' width='64' height='10' rx='5' fill='%23b7cbd9'/%3E%3Crect x='64' y='110' width='44' height='10' rx='5' fill='%23b7cbd9'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23123653'/%3E%3Crect x='122' y='90' width='268' height='332' rx='32' fill='%23ffffff'/%3E%3Crect x='170' y='166' width='172' height='26' rx='13' fill='%231262a0'/%3E%3Crect x='170' y='230' width='172' height='26' rx='13' fill='%23b7cbd9'/%3E%3Crect x='170' y='294' width='118' height='26' rx='13' fill='%23b7cbd9'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

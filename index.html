@@ -1,0 +1,754 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clinical Note Builder</title><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#123653"><style>
+:root{font-family:system-ui,Arial;color:#183047;background:#f3f7fb}*{box-sizing:border-box}body{margin:0}header{background:#123653;color:white;padding:20px max(18px,calc((100% - 1180px)/2))}h1{margin:0;font-size:1.55rem}header p{margin:5px 0;color:#d4e7f3}.wrap{max-width:1180px;margin:auto;padding:18px}.notice{background:#fff7e7;border:1px solid #eacb8d;border-radius:10px;padding:12px;margin-bottom:15px;font-size:.9rem}.warn{background:#fff1f0;border-color:#f2b8b5;color:#7a1c1c}.update-banner{display:none;background:#e3f1fd;border:1px solid #2478b6;color:#123653;border-radius:10px;padding:12px 14px;margin-bottom:15px;font-size:.9rem;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.update-banner.show{display:flex}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.tabs button{background:white;border:1px solid #c5d6e3;color:#244861}.tabs button.active{background:#1262a0;color:white}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:18px}.card{background:white;border:1px solid #dbe5ed;border-radius:13px;padding:19px;box-shadow:0 3px 14px #173b5910}h2{font-size:1.12rem;margin:0 0 12px}h3{font-size:1rem;margin:20px 0 9px;border-bottom:1px solid #e4ebf1;padding-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}label{font-size:.86rem;font-weight:600;display:block;margin:8px 0 5px}input[type=text],input[type=search],input[type=number],input[type=date],input[type=datetime-local],textarea,select{width:100%;border:1px solid #b7cbd9;border-radius:8px;padding:9px 10px;font:inherit;background:#fff;color:#17334c}textarea{min-height:64px;resize:vertical}.invalid-field{border-color:#b42318!important;background:#fff6f5!important}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ts-row{display:flex;gap:8px;align-items:center}.ts-row input[type=datetime-local],.ts-row input[type=text]{flex:1;min-width:0}.ts-row button{padding:9px 12px;white-space:nowrap}.vitals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;background:#f7fafc;border:1px solid #dce7f0;border-radius:10px;padding:10px}.support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px;background:#f4f9fc;border:1px solid #cfe0ed;border-radius:10px;padding:10px;margin-top:10px}.ample-grid{display:grid;grid-template-columns:1fr;gap:4px;background:#f7fafc;border:1px solid #dce7f0;border-radius:10px;padding:10px;margin-top:10px}.ample-grid label{margin:4px 0 3px}.ample-grid textarea{min-height:42px}.calc-box{margin-top:12px;background:#f4f9fc;border:1px solid #cfe0ed;border-radius:10px;padding:12px}.calc-box h4{margin:0 0 8px;font-size:.9rem;color:#123653}.calc-result{margin-top:8px;padding:8px 10px;background:#fff;border:1px solid #dce7f0;border-radius:8px;font-size:.86rem}.prompt-box{margin-top:12px;background:#f5f9fc;border:1px solid #c9dceb;border-radius:10px;padding:12px}.prompt-box h4{margin:0 0 6px;font-size:.9rem;color:#123653}.tfi-box{margin-top:12px;background:#fbfdff;border:1px solid #d5e3ee;border-radius:10px;padding:12px}.tfi-box h4{margin:0 0 6px;font-size:.9rem;color:#123653}.tfi-table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:6px}.tfi-table th,.tfi-table td{padding:6px 8px;border:1px solid #dce7f0;text-align:center}.tfi-table th{background:#edf4f9;color:#183047}.tfi-table td:first-child,.tfi-table th:first-child{text-align:left}.tfi-table td.tfi-cell{cursor:pointer}.tfi-table td.tfi-cell:hover{background:#e8f3fc}.tfi-table td.tfi-selected{background:#1262a0!important;color:#fff!important;font-weight:700}.choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}.chip{border:1px solid #c5d6e3;border-radius:8px;padding:7px 10px;background:#f7fafc;font-size:.85rem;display:inline-flex;align-items:center;gap:6px;cursor:pointer}.chip:has(input:checked){background:#e3f1fd;border-color:#2478b6}.chip input{accent-color:#1262a0}.chip.normal-chip{background:#eef8f2;border-color:#8cc7a6;color:#125432}.chip.normal-chip:has(input:checked){background:#1b7a46;border-color:#1b7a46;color:#fff}.mode-pill{display:inline-flex;border:1px solid #c5d6e3;border-radius:8px;overflow:hidden}.mode-pill button{border-radius:0;padding:6px 10px;font-size:.82rem;background:#fff}.mode-pill button.active{background:#1262a0;color:#fff}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{border:0;border-radius:8px;padding:10px 14px;font-weight:650;cursor:pointer;background:#e7eff5;color:#173e5d}button.primary{background:#1262a0;color:white}button.danger{background:#fff0ef;color:#a52c2c}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #73baf3;outline-offset:2px}.small{font-size:.82rem;color:#597082}.note{width:100%;min-height:460px;line-height:1.55;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;white-space:pre-wrap}#status{min-height:20px;color:#11643f;font-size:.85rem;font-weight:600}#status.error{color:#a52c2c}.sticky{position:sticky;top:12px;align-self:start}.log-card{margin-top:18px}.log-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}.log-toolbar input[type=search]{max-width:340px}.table-wrap{overflow:auto;border:1px solid #dbe5ed;border-radius:10px}table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{padding:8px 10px;border-bottom:1px solid #e6eef5;text-align:left;white-space:nowrap}th{background:#f4f8fb;color:#183047}@media(max-width:860px){.layout{grid-template-columns:1fr}.sticky{position:static}.grid{grid-template-columns:1fr}.log-toolbar input[type=search]{max-width:none}}@media print{header,.tabs,.notice,.update-banner,.formcard,.actions,.small,.log-card{display:none!important}.layout{display:block}.card{box-shadow:none;border:0}.note{border:0;height:auto;min-height:0}}
+</style></head><body><header><h1>Clinical Note Builder</h1><p>Fast, checkbox-driven clinical notes → editable EHR-ready output · <span id="appVersionBadge">v1.1.0</span></p></header><main class="wrap"><div id="updateBanner" class="update-banner" role="status" aria-live="polite"><span id="updateBannerText">A newer version is available.</span><div style="display:flex;gap:8px"><button type="button" class="primary" id="reloadUpdateBtn">Reload to update</button><button type="button" id="dismissUpdateBtn">Later</button></div></div><div class="notice"><b>Clinical documentation aid, not a decision engine.</b> Blank fields mean not documented, not normal. Verify all content before pasting into the EHR.</div><div class="notice warn"><b>Privacy &amp; local storage notice:</b> Drafts and the <em>Patients seen</em> list are stored in this browser's <code>localStorage</code> (unencrypted). Export and purge local data at shift end; avoid storing identifiable names on shared devices.</div><nav class="tabs" id="tabs" aria-label="Service points"></nav><div class="layout"><section class="card formcard"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 id="formtitle" style="margin:0"></h2><div id="visitModeWrap" class="mode-pill" role="group" aria-label="Visit type"><button type="button" id="modeInitial" class="active">New / Initial</button><button type="button" id="modeFollowup">Follow-up</button></div></div><div class="grid"><div><label for="clinician">Clinician</label><input id="clinician" type="text" placeholder="Name / initials"></div><div><label for="timestamp">Timestamp (date &amp; time)</label><div class="ts-row"><input id="timestamp" type="datetime-local"><button type="button" id="nowBtn">Now</button></div></div><div><label for="patientName">Name</label><input id="patientName" type="text" placeholder="Patient full name"></div><div><label for="age">Age / age in days</label><input id="age" type="text" placeholder="e.g. 4 y / DOL 6"></div></div><div id="fields"></div><div class="actions"><button class="danger" id="clear" type="button">Clear this form</button><button class="danger" id="purgeStorage" type="button">Purge all local data</button></div></section><section class="card sticky"><h2>Generated clinical note</h2><p class="small">Updates as you tick or type. Manual edits stay until you click Regenerate or change checklist inputs.</p><textarea id="note" class="note" aria-label="Generated note"></textarea><div class="actions"><button class="primary" id="copy" type="button">Copy note</button><button id="logPatient" type="button">Save to Patients seen</button><button id="download" type="button">Download .txt</button><button id="regen" type="button">Regenerate</button></div><div id="status" role="status" aria-live="polite"></div></section></div><section class="card log-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Patients seen (local session log)</h2><div class="actions" style="margin:0"><button class="primary" id="exportCsv" type="button">Export Excel (.csv)</button><button class="danger" id="clearLog" type="button">Clear log</button></div></div><div class="log-toolbar"><input id="logSearch" type="search" placeholder="Filter by name, service, clinician, timestamp, summary…" aria-label="Filter Patients seen log"><span id="logCount" class="small"></span></div><div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Name</th><th>Age</th><th>Service</th><th>Visit</th><th>Clinician</th><th>Summary</th></tr></thead><tbody id="logBody"></tbody></table></div></section></main><script>
+const LOCAL_APP_VERSION = '1.1.0';
+const STORAGE_KEY = 'cnb_state_v7';
+const VITALS_FIELDS = [
+  ['pulse', 'Pulse (bpm)'],
+  ['rr', 'Respiratory rate (/min)'],
+  ['glucose', 'Glucose (mmol/L)'],
+  ['bp', 'BP (mmHg)'],
+  ['hb', 'Hb (g/dL)'],
+  ['upg', 'Urine pregnancy / prognostic'],
+  ['dipstix', 'Urine dipstix']
+];
+const SUPPORT_MODES = ['None / Room air', 'Nasal prongs', 'High-flow (HFNC)', 'DUOPAP', 'CPAP'];
+const NURSERY_CONSIDER_PROMPTS = [
+  'Stopping Abx',
+  'Referring for ROPs screening',
+  'Sending for cranial ultrasound',
+  'De-escalating oxygen therapy'
+];
+const TFI_GUIDANCE = [
+  { band: '< 1000g', min: 0, max: 999, days: ['90', '100', '110', '120', '130', '140', '140–150'] },
+  { band: '1000–1199g', min: 1000, max: 1199, days: ['80', '90', '105', '120', '135', '150', '150'] },
+  { band: '1200–1499g', min: 1200, max: 1499, days: ['70', '85', '100', '115', '130', '150', '150'] },
+  { band: '≥ 1500g', min: 1500, max: Infinity, days: ['60', '80', '100', '125', '150', '150', '150'] }
+];
+const AMPLE_FIELDS = [
+  ['a', 'A — Allergies'],
+  ['m', 'M — Medications'],
+  ['p', 'P — Past medical history (PMH)'],
+  ['l', 'L — Last meal'],
+  ['e', 'E — Events / environment & tetanus status']
+];
+const SERVICES = {
+  'OPD / Buya': {
+    supportsVisitMode: false,
+    sections: [
+      { key: 'context', heading: 'Visit context', afterHistory: false, initialOnly: false, normalText: 'Routine continuity review; primary diagnosis established.', questions: ['Clinic / specialty, primary diagnosis, last visit & continuity'], checks: ['Routine follow-up', 'New concern', 'Continuity gap', 'Referral pending'] },
+      { key: 'history', heading: 'Interval & medication history', afterHistory: false, initialOnly: false, normalText: 'Symptoms improved/stable; adherent to current regimen; no adverse effects or refill barriers.', questions: ['Interval delta, ADLs, home logs, allergies & access barriers'], checks: ['Improved', 'Unchanged', 'Worsened', 'Adherent', 'Missed doses', 'Self-adjusted', 'Side effects', 'Refill barrier'] },
+      { key: 'exam', heading: 'Focused examination & data', afterHistory: true, initialOnly: false, normalText: 'Normal clinical exam; no acute cardiopulmonary, abdominal, or neurological findings; recent labs/ECG unremarkable.', questions: ['Targeted exam, recent labs / imaging / ECG, risk scores (HbA1c/BP/ASCVD/PHQ-9)'], checks: ['No oedema', 'Targets met', 'Lab/ECG pending', 'Lesion/wound noted'] },
+      { key: 'plan', heading: 'Assessment and plan', afterHistory: false, initialOnly: false, normalText: 'Controlled; continue current therapy; informed of red flags & routine follow-up given.', questions: ['Diagnosis status, med changes, urgent actions, referrals & return interval'], checks: ['Controlled', 'Partially controlled', 'Uncontrolled', 'Dose adjusted', 'Referral arranged', 'Informed of red flags'] }
+    ]
+  },
+  'EC · Medical': {
+    supportsVisitMode: false,
+    sections: [
+      { key: 'triage', heading: 'Triage & presentation', afterHistory: false, initialOnly: false, normalText: 'Timely presentation; code status & pregnancy context verified.', questions: ['Arrival/onset time, SOCRATES, pregnancy & code status'], checks: ['Red', 'Orange', 'Yellow', 'Green', 'Blue', 'Pregnancy verified', 'Code status documented'] },
+      { key: 'history', heading: 'History & risk flags', afterHistory: false, initialOnly: false, normalText: 'No anticoagulants, steroids, insulin, or prior similar episodes; no known allergies.', questions: ['Comorbidities, meds, allergies, exposures & systems review'], checks: ['Anticoagulants', 'Antiplatelets', 'Steroids / immunosuppression', 'Insulin', 'Prior similar episode', 'No known allergies'] },
+      { key: 'abcde', heading: 'ABCDE / resuscitation', afterHistory: true, initialOnly: false, normalText: 'Normal clinical exam on ABCDE: airway patent, breathing unlaboured on room air, warm well-perfused, GCS 15, afebrile.', questions: ['Airway, breathing/O2, circulation/perfusion, GCS/pupils, exposure & scores (NEWS2/qSOFA/HEART/NIHSS)'], checks: ['Airway patent', 'Airway threatened', 'Respiratory distress', 'Poor perfusion', 'Altered mental state', 'O2/IV started'] },
+      { key: 'exam', heading: 'Focused exam & investigations', afterHistory: false, initialOnly: false, normalText: 'Normal clinical exam across cardiopulmonary, abdominal, neurological, and skin systems; ECG/POCUS unremarkable.', questions: ['Systems exam, ECG / POCUS / imaging, pending labs', 'Blood gas'], checks: ['Cardiopulmonary normal', 'Abdominal normal', 'Neurological normal', 'Skin/ID findings', 'ECG/imaging pending'] },
+      { key: 'plan', heading: 'Impression & disposition', afterHistory: false, initialOnly: false, normalText: 'Working diagnosis documented; immediate care given; discharge with informed red flags.', questions: ['Working diagnosis, differentials, dose/time of treatments, disposition'], checks: ['Observation', 'Ward admission', 'Transfer', 'Discharge', 'Escalated care', 'Informed of red flags'] }
+    ]
+  },
+  'EC · Trauma': {
+    supportsVisitMode: false,
+    sections: [
+      { key: 'mechanism', heading: 'Incident & mechanism', afterHistory: false, initialOnly: false, normalText: 'Mechanism documented; low-energy/isolated scene context.', hasIncidentDate: true, checksLabel: 'MOI', checks: ['Blunt', 'Penetrating', 'Burn', 'Blast', 'Fall', 'Assault', 'High-energy MOI'], questions: ['Height / speed / object'] },
+      { key: 'history', heading: 'AMPLE & TBI / red-flag checks', afterHistory: false, initialOnly: false, normalText: 'No LOC, amnesia, vomiting, seizure, headache, basilar skull/CSF signs, or anticoagulant use; tetanus up to date.', hasAmple: true, checks: ['LOC', 'Amnesia', 'Vomiting', 'Seizure', 'Headache', 'Basilar skull/CSF signs', 'Anticoagulant use', 'No known allergies', 'Tetanus up to date'], questions: [] },
+      { key: 'primary', heading: 'Primary survey & adjuncts (ABCDE + eFAST)', afterHistory: true, initialOnly: false, normalText: 'Normal clinical exam on primary survey: airway patent with C-spine protected, equal air entry, warm/perfused, GCS 15, eFAST negative.', questions: ['A/B/C/D/E details, eFAST, scores (PECARN / Canadian CT / NEXUS / Shock Index)'], checks: ['C-spine protected', 'eFAST negative', 'eFAST positive', 'Pelvic binder', 'Oxygen given', '2 large bore IV lines (major trauma)'] },
+      { key: 'secondary', heading: 'Secondary survey & injury log', afterHistory: false, initialOnly: false, normalText: 'Normal clinical exam on secondary survey: no head, neck, chest, abdomen, pelvic, back, extremity, or neuro deficits.', questions: ['Injury site/laterality, type/grade, size/contamination, neurovascular & Gustilo-Anderson notes'], checks: ['Head/face clear', 'Neck/C-spine clear', 'Chest/abdo/pelvis clear', 'Back/flanks clear', 'Extremities neurovascularly intact', 'Open wound/fracture logged'] },
+      { key: 'mgmt', heading: 'Diagnosis, immediate care & disposition', afterHistory: false, initialOnly: false, normalText: 'Working trauma diagnosis documented; analgesia & wound care completed; informed of red flags.', questions: ['Primary/secondary diagnoses & Plan', 'Blood gas'], checks: ['Tetanus given', 'TXA ≤3 h', 'Analgesia given', 'Wound irrigated/closed', 'Splinted', 'Discharge', 'Observation', 'Admit', 'Transfer', 'Informed of red flags'] }
+    ]
+  },
+  'In-Patient · Adult': {
+    supportsVisitMode: false,
+    sections: [
+      { key: 'context', heading: 'Ward round context', afterHistory: false, initialOnly: false, normalText: 'Routine inpatient review; no overnight emergencies.', questions: ['Ward/bed, primary diagnosis, admission day, overnight events'], checks: ['Male ward', 'Female ward', 'Maternity', 'Overnight stable'] },
+      { key: 'history', heading: 'Interval review & balance', afterHistory: false, initialOnly: false, normalText: 'Symptoms improving; fluid balance neutral; tolerating medications.', questions: ['Interval changes, intake/output, med adherence & tolerance'], checks: ['Improved', 'Unchanged', 'Deteriorated', 'Positive balance', 'Negative balance'] },
+      { key: 'exam', heading: 'Focused exam & trends', afterHistory: true, initialOnly: false, normalText: 'Normal clinical exam for current admission; labs/imaging trending favourably.', questions: ['Focused exam, labs/imaging trends, risk scores'], checks: ['Clinically stable', 'Needs reassessment', 'Labs improving', 'Pending imaging'] },
+      { key: 'plan', heading: 'Problem list & plan', afterHistory: false, initialOnly: false, normalText: 'Continue current inpatient care; discharge criteria reviewed.', questions: ['Problem list, meds/fluids/orders, referrals, discharge criteria & timing'], checks: ['Continue care', 'Change treatment', 'PT referral', 'OT referral', 'ST referral', 'DT referral', 'Discharge planned', 'Escalate care', 'Informed of red flags'] }
+    ]
+  },
+  'Paediatrics': {
+    supportsVisitMode: true,
+    sections: [
+      { key: 'background', heading: 'Background, weight & immunisations', afterHistory: false, initialOnly: true, normalText: 'Consent/guardian present; immunisations up to date; term/normal development; no known allergies.', questions: ['Guardian/consent, measured/estimated weight (kg), immunisations, allergies, birth/milestones'], checks: ['Immunisations up to date', 'Prematurity history', 'No known allergies', 'Safeguarding clear'] },
+      { key: 'history', heading: 'Presenting history & social flags', afterHistory: false, initialOnly: false, normalText: 'Feeding and hydration adequate; normal wet nappies/voids; no sick contacts or safeguarding flags.', questions: ['Chief complaint, onset/fever, intake/output, sick contacts, safeguarding/NAI screen'], checks: ['Poor intake', 'Reduced urine output', 'Sick contact', 'Safeguarding concern', 'TEN-4-FACESp clear'] },
+      { key: 'abcde', heading: 'Paediatric ABCDE', afterHistory: true, initialOnly: false, normalText: 'Normal clinical exam on ABCDE: airway patent, no retractions/stridor/grunting, cap refill <2 s, AVPU alert.', questions: ['Airway/WOB, RR/SpO2, HR/cap refill/BP, GCS/AVPU/glucose, scores (PRAM/Westley/CDRS/PECARN)'], checks: ['No retractions', 'Retractions', 'Stridor', 'Grunting', 'Lethargy', 'Cap refill <2 s'] },
+      { key: 'exam', heading: 'Focused examination & tests', afterHistory: false, initialOnly: true, normalText: 'Normal clinical exam: fontanelle soft, ENT/chest/abdomen/skin/neuro unremarkable.', questions: ['Fontanelle, ENT, chest, abdomen, skin/rash, neuro, pending labs/CXR'], checks: ['ENT clear', 'Chest clear', 'Abdomen soft', 'No rash', 'Rash/bruising noted'] },
+      { key: 'plan', heading: 'Assessment, weight-based care & disposition', afterHistory: false, initialOnly: false, normalText: 'Diagnosis documented; caregiver informed of red flags & follow-up given.', questions: ['Diagnosis/differentials, weight-based dose/route, fluids/O2/ABx, disposition'], checks: ['Discharge', 'Transfer', 'Safeguarding referral', 'Informed of red flags'] }
+    ]
+  },
+  'Nursery · Neonatal': {
+    supportsVisitMode: true,
+    sections: [
+      { key: 'birth', heading: 'Birth & maternal history', afterHistory: false, initialOnly: true, normalText: 'Maternal HIV/GBS/PROM/Rh documented; uncomplicated delivery; appropriate birth weight.', questions: ['DOL/hours, GA, corrected age, birth & current wt (g) + %Δ, delivery, APGARs, resuscitation'], checks: ['Term', 'Preterm', 'HIV exposed', 'GBS positive/unknown', 'PROM', 'Rh negative', 'NICU history'] },
+      { key: 'history', heading: 'Feeding & elimination', afterHistory: false, initialOnly: false, normalText: 'Feeding well with good latch/suck; no emesis; adequate urine/stool counts in 24 h.', questions: ['Feed type/volume/freq, latch/suck, emesis/bilious staining, 24 h urine/stool counts'], checks: ['Breastfeeding', 'Formula', 'Fortifier', 'Poor feeding', 'Bilious vomiting', '24 h voids/stools normal'], hasTfiGuide: true },
+      { key: 'exam', heading: 'Neonatal examination (head-to-toe & support)', afterHistory: true, initialOnly: false, normalText: 'Normal clinical exam: head-to-toe including genitalia normal; CAJCOLD warm/pink; CVS/chest/abdomen/CNS/skin/urogenital normal; well hydrated.', questions: ['CAJCOLD, CVS, chest, abdomen, CNS, skin/jaundice/cord, urogenital & genitalia, hydration, sepsis/bilirubin/CCHD prompts'], checks: ['Normal general/head-to-toe exam', 'Genitalia normal', 'CAJCOLD normal', 'CVS normal', 'Chest normal', 'Abdomen soft', 'CNS normal', 'Skin/cord normal', 'Urogenital normal', 'Hydration adequate', 'Jaundice noted', 'Apnoea/hypothermia'], hasSupport: true },
+      { key: 'investigations', heading: 'Investigations', afterHistory: false, initialOnly: true, normalText: 'Bilirubin, glucose, and cultures unremarkable or pending per protocol.', questions: ['Bilirubin/nomogram, glucose, FBC/CRP/cultures, pre/post-ductal SpO2'], checks: ['Phototherapy indicated', 'Sepsis workup sent', 'CCHD screen passed'] },
+      { key: 'plan', heading: 'Plan & disposition', afterHistory: false, initialOnly: false, normalText: 'Thermoregulation, feeds, safe sleep & urgent return instructions reviewed; informed of red flags.', questions: ['Working diagnosis, thermoregulation, feeds/IV dextrose, ABx/phototherapy, monitoring & disposition'], checks: ['Observe', 'Transfer', 'Discharge with advice', 'Lactation support', 'Safe sleep given', 'Informed of red flags'], hasAbxCalc: true, hasConsiderPrompts: true }
+    ]
+  },
+  'HIV clinic': {
+    supportsVisitMode: false,
+    sections: [
+      { key: 'history', heading: 'HIV, ART & TB screening', afterHistory: false, initialOnly: false, normalText: 'Established on ART; adherent; no missed doses, toxicity, or TB symptoms.', questions: ['Regimen/duration, adherence/barriers, side effects, TB screen'], checks: ['Adherent', 'Missed ART doses', 'Side effects', 'TB screen negative', 'TB symptoms'] },
+      { key: 'review', heading: 'Exam & monitoring', afterHistory: true, initialOnly: false, normalText: 'Normal clinical exam; viral load suppressed; renal/hepatic & preventive care up to date.', questions: ['Focused exam, VL/CD4/creatinine/LFTs, comorbidities & prophylaxis'], checks: ['VL suppressed', 'VL unsuppressed', 'Refill barrier', 'OI screen clear'] },
+      { key: 'plan', heading: 'Plan', afterHistory: false, initialOnly: false, normalText: 'Continue current ART regimen; routine lab monitoring & return date booked; informed of red flags.', questions: ['ART/prophylaxis plan, labs/counselling/referrals, return date'], checks: ['Continue regimen', 'Treatment review', 'Referral', 'Adherence counselling', 'Informed of red flags'] }
+    ]
+  }
+};
+function nowLocalInputValue() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function defaultState() {
+  const ts = nowLocalInputValue();
+  const forms = {};
+  for (const s of Object.keys(SERVICES)) {
+    forms[s] = {
+      visitMode: 'initial',
+      vitals: Object.fromEntries(VITALS_FIELDS.map(([k]) => [k, ''])),
+      support: { mode: 'None / Room air', settings: '', duration: '' },
+      neonatal: { bw: '', cw: '', dol: '', selectedBandIdx: null, selectedDayIdx: null, includeAmpicillin: false, includeGentamicin: false },
+      incidentDate: '',
+      ample: { a: '', m: '', p: '', l: '', e: '' },
+      consider: [],
+      sections: {}
+    };
+    for (const sec of SERVICES[s].sections) {
+      forms[s].sections[sec.key] = {
+        normalExam: false,
+        questions: Object.fromEntries(sec.questions.map((_, idx) => [idx, ''])),
+        checks: []
+      };
+    }
+  }
+  return { currentService: Object.keys(SERVICES)[0], clinician: '', timestamp: ts, patientName: '', age: '', forms, log: [] };
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const base = defaultState();
+    const migratedTs = parsed.timestamp || (parsed.date ? `${parsed.date}T00:00` : base.timestamp);
+    return {
+      ...base, ...parsed,
+      timestamp: migratedTs,
+      currentService: SERVICES[parsed.currentService] ? parsed.currentService : base.currentService,
+      forms: { ...base.forms, ...(parsed.forms || {}) },
+      log: Array.isArray(parsed.log) ? parsed.log : []
+    };
+  } catch { return defaultState(); }
+}
+let state = loadState();
+let manualNoteOverride = false;
+let logFilterQuery = '';
+const tabsEl = document.getElementById('tabs');
+const fieldsEl = document.getElementById('fields');
+const noteEl = document.getElementById('note');
+const statusEl = document.getElementById('status');
+const logBodyEl = document.getElementById('logBody');
+const logSearchEl = document.getElementById('logSearch');
+const logCountEl = document.getElementById('logCount');
+function setStatus(msg, isError = false) {
+  statusEl.textContent = msg;
+  statusEl.classList.toggle('error', isError);
+}
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+function currentForm() {
+  const s = state.currentService;
+  if (!state.forms[s]) state.forms[s] = defaultState().forms[s];
+  const f = state.forms[s];
+  if (!Array.isArray(f.consider)) f.consider = [];
+  if (!f.support) f.support = { mode: 'None / Room air', settings: '', duration: '' };
+  if (!f.neonatal) f.neonatal = { bw: '', cw: '', dol: '', selectedBandIdx: null, selectedDayIdx: null, includeAmpicillin: false, includeGentamicin: false };
+  if (!f.ample) f.ample = { a: '', m: '', p: '', l: '', e: '' };
+  if (f.incidentDate === undefined) f.incidentDate = '';
+  return f;
+}
+function makeEl(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+function formatTimestamp(ts) {
+  if (!ts) return '';
+  return ts.replace('T', ' ');
+}
+function getWorkingWeightGrams(form) {
+  const bw = parseFloat(form.neonatal.bw);
+  const cw = parseFloat(form.neonatal.cw);
+  const hasBw = !isNaN(bw) && bw > 0;
+  const hasCw = !isNaN(cw) && cw > 0;
+  if (form.visitMode === 'initial') return hasBw ? bw : null;
+  if (hasBw && hasCw) return Math.max(bw, cw);
+  if (hasBw) return bw;
+  if (hasCw) return cw;
+  return null;
+}
+function getBandIndexForWeight(wtG) {
+  if (wtG === null) return null;
+  const idx = TFI_GUIDANCE.findIndex(r => wtG >= r.min && wtG <= r.max);
+  return idx >= 0 ? idx : null;
+}
+function getDayIndexForDol(dolStr) {
+  const dol = parseInt(dolStr, 10);
+  if (isNaN(dol) || dol < 1) return null;
+  return Math.min(dol, 7) - 1;
+}
+function parseTfiMlPerKg(valStr) {
+  if (!valStr) return null;
+  const parts = valStr.split(/[–-]/).map(Number);
+  if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+    return { min: parts[0], max: parts[1], label: valStr };
+  }
+  const n = Number(valStr);
+  return isNaN(n) ? null : { min: n, max: n, label: valStr };
+}
+function renderNeonatalWeights(form) {
+  const n = form.neonatal;
+  const box = makeEl('div', 'calc-box');
+  box.append(makeEl('h4', '', form.visitMode === 'initial' ? 'Neonatal weight & Day of life (New / Initial)' : 'Neonatal weights & Day of life (Follow-up)'));
+  const grid = makeEl('div', 'vitals-grid');
+  const addNum = (id, label, val, placeholder, onChange) => {
+    const d = makeEl('div');
+    const l = makeEl('label', '', label);
+    l.htmlFor = id;
+    const inp = document.createElement('input');
+    inp.type = 'number'; inp.id = id; inp.min = '0'; inp.step = 'any';
+    inp.value = val || ''; inp.placeholder = placeholder;
+    inp.addEventListener('input', () => onChange(inp.value));
+    d.append(l, inp);
+    grid.append(d);
+  };
+  addNum('neo_bw', 'Birth weight — BW (g)', n.bw, 'e.g. 1450', v => {
+    n.bw = v;
+    const wt = getWorkingWeightGrams(form);
+    n.selectedBandIdx = getBandIndexForWeight(wt);
+    manualNoteOverride = false; saveState(); render();
+  });
+  if (form.visitMode === 'followup') {
+    addNum('neo_cw', 'Current weight — CW (g)', n.cw, 'e.g. 1380', v => {
+      n.cw = v;
+      const wt = getWorkingWeightGrams(form);
+      n.selectedBandIdx = getBandIndexForWeight(wt);
+      manualNoteOverride = false; saveState(); render();
+    });
+  }
+  addNum('neo_dol', 'Day of life (DOL)', n.dol, 'e.g. 3', v => {
+    n.dol = v;
+    n.selectedDayIdx = getDayIndexForDol(v);
+    manualNoteOverride = false; saveState(); render();
+  });
+  box.append(grid);
+  const wt = getWorkingWeightGrams(form);
+  const res = makeEl('div', 'calc-result');
+  if (wt !== null) {
+    const source = (form.visitMode === 'followup' && n.bw && n.cw)
+      ? (parseFloat(n.cw) > parseFloat(n.bw) ? 'CW (higher than BW)' : 'BW (higher than CW)')
+      : (form.visitMode === 'initial' ? 'BW' : (n.bw ? 'BW' : 'CW'));
+    res.textContent = `Working weight for fluids & dosing: ${wt} g (${(wt / 1000).toFixed(3)} kg) — using ${source}`;
+  } else {
+    res.textContent = 'Enter weight (g) and Day of life (DOL) to auto-select fluid intake and calculate antibiotic doses.';
+  }
+  box.append(res);
+  return box;
+}
+function renderVitals(form) {
+  const wrap = makeEl('section');
+  wrap.append(makeEl('h3', '', 'Vitals'));
+  const grid = makeEl('div', 'vitals-grid');
+  for (const [key, label] of VITALS_FIELDS) {
+    const box = makeEl('div');
+    const lab = makeEl('label', '', label);
+    const id = 'v_' + key;
+    lab.htmlFor = id;
+    const inp = document.createElement('input');
+    inp.type = 'text'; inp.id = id;
+    inp.value = form.vitals[key] || '';
+    inp.placeholder = 'Not recorded';
+    inp.addEventListener('input', () => { form.vitals[key] = inp.value; manualNoteOverride = false; saveState(); generateNote(); });
+    box.append(lab, inp); grid.append(box);
+  }
+  wrap.append(grid);
+  return wrap;
+}
+function renderSupport(form) {
+  const sup = form.support;
+  const wrap = makeEl('div', 'support-grid');
+  const b1 = makeEl('div');
+  const l1 = makeEl('label', '', 'Respiratory support');
+  const sel = document.createElement('select');
+  for (const m of SUPPORT_MODES) {
+    const opt = document.createElement('option');
+    opt.value = m; opt.textContent = m;
+    if (sup.mode === m) opt.selected = true;
+    sel.append(opt);
+  }
+  sel.addEventListener('change', () => { sup.mode = sel.value; manualNoteOverride = false; saveState(); generateNote(); });
+  b1.append(l1, sel);
+  const b2 = makeEl('div');
+  const l2 = makeEl('label', '', 'Settings (FiO2 / PEEP / L/min)');
+  const i2 = document.createElement('input');
+  i2.type = 'text'; i2.value = sup.settings || ''; i2.placeholder = 'e.g. FiO2 30%, PEEP 5 cmH2O';
+  i2.addEventListener('input', () => { sup.settings = i2.value; manualNoteOverride = false; saveState(); generateNote(); });
+  b2.append(l2, i2);
+  const b3 = makeEl('div');
+  const l3 = makeEl('label', '', 'Duration on support');
+  const i3 = document.createElement('input');
+  i3.type = 'text'; i3.value = sup.duration || ''; i3.placeholder = 'e.g. 6 h / since DOL 1';
+  i3.addEventListener('input', () => { sup.duration = i3.value; manualNoteOverride = false; saveState(); generateNote(); });
+  b3.append(l3, i3);
+  wrap.append(b1, b2, b3);
+  return wrap;
+}
+function renderTfiGuide(form) {
+  const n = form.neonatal;
+  const wt = getWorkingWeightGrams(form);
+  const autoBand = getBandIndexForWeight(wt);
+  const autoDay = getDayIndexForDol(n.dol);
+  const activeBand = n.selectedBandIdx !== null && n.selectedBandIdx !== undefined ? n.selectedBandIdx : autoBand;
+  const activeDay = n.selectedDayIdx !== null && n.selectedDayIdx !== undefined ? n.selectedDayIdx : autoDay;
+  const box = makeEl('div', 'tfi-box');
+  box.append(makeEl('h4', '', 'Total Fluid Intake (TFI) — Days 1 to 7 of life (mL/kg/day) — click a cell to select'));
+  const wrap = makeEl('div', 'table-wrap');
+  const tbl = makeEl('table', 'tfi-table');
+  const thead = document.createElement('thead');
+  const hr = document.createElement('tr');
+  for (const h of ['Weight band', 'Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7']) {
+    hr.append(makeEl('th', '', h));
+  }
+  thead.append(hr);
+  const tbody = document.createElement('tbody');
+  TFI_GUIDANCE.forEach((row, bIdx) => {
+    const tr = document.createElement('tr');
+    tr.append(makeEl('td', '', row.band));
+    row.days.forEach((val, dIdx) => {
+      const td = makeEl('td', 'tfi-cell', val);
+      if (bIdx === activeBand && dIdx === activeDay) td.classList.add('tfi-selected');
+      td.addEventListener('click', () => {
+        n.selectedBandIdx = bIdx;
+        n.selectedDayIdx = dIdx;
+        manualNoteOverride = false; saveState(); render();
+      });
+      tr.append(td);
+    });
+    tbody.append(tr);
+  });
+  tbl.append(thead, tbody);
+  wrap.append(tbl);
+  box.append(wrap);
+  const summary = makeEl('div', 'calc-result');
+  if (activeBand !== null && activeDay !== null) {
+    const bandRow = TFI_GUIDANCE[activeBand];
+    const tfiStr = bandRow.days[activeDay];
+    const parsed = parseTfiMlPerKg(tfiStr);
+    let txt = `Selected TFI: ${bandRow.band}, Day ${activeDay + 1} → ${tfiStr} mL/kg/day`;
+    if (wt !== null && parsed) {
+      const wtKg = wt / 1000;
+      const minDay = (wtKg * parsed.min).toFixed(1);
+      const maxDay = (wtKg * parsed.max).toFixed(1);
+      const minHr = (wtKg * parsed.min / 24).toFixed(2);
+      const maxHr = (wtKg * parsed.max / 24).toFixed(2);
+      txt += parsed.min === parsed.max
+        ? ` | Total: ${minDay} mL/day (${minHr} mL/hr) using ${wt} g`
+        : ` | Total: ${minDay}–${maxDay} mL/day (${minHr}–${maxHr} mL/hr) using ${wt} g`;
+    }
+    summary.textContent = txt;
+  } else {
+    summary.textContent = 'Select a cell above (or enter weight & DOL) to calculate TFI.';
+  }
+  box.append(summary);
+  return box;
+}
+function renderAbxCalc(form) {
+  const n = form.neonatal;
+  const wt = getWorkingWeightGrams(form);
+  const box = makeEl('div', 'calc-box');
+  box.append(makeEl('h4', '', 'Neonatal antibiotic dose calculator (tick to include in note)'));
+  const wtKg = wt !== null ? wt / 1000 : null;
+  const ampDose = wtKg !== null ? (wtKg * 50).toFixed(1) : '—';
+  const gentDose = wtKg !== null ? (wtKg * 5).toFixed(1) : '—';
+  const choices = makeEl('div', 'choices');
+  const addAbx = (checked, labelText, onToggle) => {
+    const chip = makeEl('label', 'chip');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.checked = !!checked;
+    cb.addEventListener('change', () => { onToggle(cb.checked); manualNoteOverride = false; saveState(); generateNote(); });
+    chip.append(cb, document.createTextNode(labelText));
+    choices.append(chip);
+  };
+  addAbx(n.includeAmpicillin, `Ampicillin 50 mg/kg${wtKg !== null ? ` = ${ampDose} mg/dose` : ''}`, v => { n.includeAmpicillin = v; });
+  addAbx(n.includeGentamicin, `Gentamicin 5 mg/kg${wtKg !== null ? ` = ${gentDose} mg/dose` : ''}`, v => { n.includeGentamicin = v; });
+  box.append(choices);
+  const hint = makeEl('div', 'small', wtKg !== null ? `Calculated using working weight: ${wt} g (${wtKg.toFixed(3)} kg).` : 'Enter Birth weight / Current weight above to calculate doses.');
+  hint.style.marginTop = '6px';
+  box.append(hint);
+  return box;
+}
+function renderConsiderPrompts(form) {
+  const box = makeEl('div', 'prompt-box');
+  box.append(makeEl('h4', '', 'Doctor to consider (tick to include in note)'));
+  const group = makeEl('div', 'choices');
+  for (const p of NURSERY_CONSIDER_PROMPTS) {
+    const chip = makeEl('label', 'chip');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = form.consider.includes(p);
+    cb.addEventListener('change', () => {
+      if (cb.checked) { if (!form.consider.includes(p)) form.consider.push(p); }
+      else form.consider = form.consider.filter(x => x !== p);
+      manualNoteOverride = false; saveState(); generateNote();
+    });
+    chip.append(cb, document.createTextNode(p));
+    group.append(chip);
+  }
+  box.append(group);
+  return box;
+}
+function renderSection(sec, form) {
+  const secState = form.sections[sec.key];
+  const section = makeEl('section');
+  const h3 = makeEl('h3');
+  h3.append(document.createTextNode(sec.heading));
+  const rightWrap = makeEl('div', '', '');
+  rightWrap.style.display = 'flex'; rightWrap.style.gap = '8px'; rightWrap.style.alignItems = 'center';
+  if (sec.initialOnly) rightWrap.append(makeEl('span', 'small', 'Initial focus'));
+  const normChip = makeEl('label', 'chip normal-chip');
+  const normCb = document.createElement('input');
+  normCb.type = 'checkbox'; normCb.checked = !!secState.normalExam;
+  normCb.addEventListener('change', () => {
+    secState.normalExam = normCb.checked;
+    manualNoteOverride = false; saveState(); generateNote();
+  });
+  normChip.append(normCb, document.createTextNode('Normal clinical exam'));
+  rightWrap.append(normChip);
+  h3.append(rightWrap);
+  section.append(h3);
+  if (sec.hasIncidentDate) {
+    const lab = makeEl('label', '', 'Date / time');
+    lab.htmlFor = 'incident_date_text';
+    const row = makeEl('div', 'ts-row');
+    const textInp = document.createElement('input');
+    textInp.type = 'text'; textInp.id = 'incident_date_text';
+    textInp.value = form.incidentDate || '';
+    textInp.placeholder = 'e.g. 2026-12-24 11:30 or notes…';
+    textInp.addEventListener('input', () => { form.incidentDate = textInp.value; manualNoteOverride = false; saveState(); generateNote(); });
+    const calInp = document.createElement('input');
+    calInp.type = 'datetime-local';
+    calInp.style.maxWidth = '210px';
+    calInp.setAttribute('aria-label', 'Pick incident date and time from calendar');
+    calInp.addEventListener('change', () => {
+      if (!calInp.value) return;
+      const formatted = formatTimestamp(calInp.value);
+      textInp.value = textInp.value.trim() ? `${textInp.value.trim()} (${formatted})` : formatted;
+      form.incidentDate = textInp.value;
+      manualNoteOverride = false; saveState(); generateNote();
+    });
+    row.append(textInp, calInp);
+    section.append(lab, row);
+  }
+  if (sec.checks?.length) {
+    if (sec.checksLabel) section.append(makeEl('label', '', sec.checksLabel));
+    const group = makeEl('div', 'choices');
+    for (const c of sec.checks) {
+      const chip = makeEl('label', 'chip');
+      const cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = secState.checks.includes(c);
+      cb.addEventListener('change', () => {
+        if (cb.checked) { if (!secState.checks.includes(c)) secState.checks.push(c); }
+        else secState.checks = secState.checks.filter(x => x !== c);
+        manualNoteOverride = false; saveState(); generateNote();
+      });
+      chip.append(cb, document.createTextNode(c));
+      group.append(chip);
+    }
+    section.append(group);
+  }
+  if (sec.hasAmple) {
+    const ampleWrap = makeEl('div', 'ample-grid');
+    for (const [k, label] of AMPLE_FIELDS) {
+      const l = makeEl('label', '', label);
+      const id = 'ample_' + k;
+      l.htmlFor = id;
+      const ta = document.createElement('textarea');
+      ta.id = id; ta.rows = 1;
+      ta.value = form.ample[k] || '';
+      ta.placeholder = label + '…';
+      ta.addEventListener('input', () => { form.ample[k] = ta.value; manualNoteOverride = false; saveState(); generateNote(); });
+      ampleWrap.append(l, ta);
+    }
+    section.append(ampleWrap);
+  }
+  if (sec.hasTfiGuide) section.append(renderTfiGuide(form));
+  if (sec.hasSupport) section.append(renderSupport(form));
+  const showQuestions = !(form.visitMode === 'followup' && sec.initialOnly);
+  if (showQuestions) {
+    sec.questions.forEach((q, idx) => {
+      const lab = makeEl('label', '', q);
+      const id = 'q_' + sec.key + '_' + idx;
+      lab.htmlFor = id;
+      const ta = document.createElement('textarea');
+      ta.id = id; ta.rows = form.visitMode === 'followup' ? 1 : 2;
+      ta.value = secState.questions[idx] || '';
+      ta.placeholder = 'Optional — leave blank if covered by checkboxes…';
+      ta.addEventListener('input', () => { secState.questions[idx] = ta.value; manualNoteOverride = false; saveState(); generateNote(); });
+      section.append(lab, ta);
+    });
+  }
+  if (sec.hasAbxCalc) section.append(renderAbxCalc(form));
+  if (sec.hasConsiderPrompts) section.append(renderConsiderPrompts(form));
+  return section;
+}
+function render() {
+  const service = state.currentService;
+  const spec = SERVICES[service];
+  const form = currentForm();
+  document.getElementById('clinician').value = state.clinician;
+  document.getElementById('timestamp').value = state.timestamp;
+  document.getElementById('patientName').value = state.patientName;
+  document.getElementById('age').value = state.age;
+  const modeWrap = document.getElementById('visitModeWrap');
+  modeWrap.style.display = spec.supportsVisitMode ? 'inline-flex' : 'none';
+  document.getElementById('modeInitial').classList.toggle('active', form.visitMode === 'initial');
+  document.getElementById('modeFollowup').classList.toggle('active', form.visitMode === 'followup');
+  tabsEl.replaceChildren();
+  for (const name of Object.keys(SERVICES)) {
+    const b = makeEl('button', name === service ? 'active' : '', name);
+    b.type = 'button'; b.setAttribute('aria-pressed', name === service);
+    b.addEventListener('click', () => { state.currentService = name; manualNoteOverride = false; saveState(); render(); });
+    tabsEl.append(b);
+  }
+  document.getElementById('formtitle').textContent =
+    service + (spec.supportsVisitMode ? (form.visitMode === 'initial' ? ' — New / Initial (exhaustive)' : ' — Follow-up (focused)') : ' assessment');
+  fieldsEl.replaceChildren();
+  if (service === 'Nursery · Neonatal') {
+    fieldsEl.append(renderNeonatalWeights(form));
+  }
+  for (const sec of spec.sections) {
+    if (form.visitMode === 'followup' && sec.initialOnly) continue;
+    fieldsEl.append(renderSection(sec, form));
+    if (sec.afterHistory) fieldsEl.append(renderVitals(form));
+  }
+  renderLog();
+  generateNote();
+}
+function generateNote() {
+  if (manualNoteOverride) return;
+  const service = state.currentService;
+  const spec = SERVICES[service];
+  const form = currentForm();
+  const lines = ['CLINICAL NOTE', 'Service: ' + service];
+  if (spec.supportsVisitMode) lines.push('Visit type: ' + (form.visitMode === 'initial' ? 'New / Initial' : 'Follow-up'));
+  if (state.timestamp.trim()) lines.push('Timestamp: ' + formatTimestamp(state.timestamp.trim()));
+  if (state.clinician.trim()) lines.push('Clinician: ' + state.clinician.trim());
+  if (state.patientName.trim()) lines.push('Name: ' + state.patientName.trim());
+  if (state.age.trim()) lines.push('Age: ' + state.age.trim());
+  if (service === 'Nursery · Neonatal') {
+    const n = form.neonatal;
+    const wtParts = [];
+    if (n.bw) wtParts.push(`BW: ${n.bw} g`);
+    if (form.visitMode === 'followup' && n.cw) wtParts.push(`CW: ${n.cw} g`);
+    if (n.dol) wtParts.push(`DOL: ${n.dol}`);
+    const wt = getWorkingWeightGrams(form);
+    if (wt !== null) wtParts.push(`Working weight: ${wt} g (${(wt / 1000).toFixed(3)} kg)`);
+    if (wtParts.length) lines.push('Neonatal weights: ' + wtParts.join(' | '));
+  }
+  const emitVitals = () => {
+    const parts = VITALS_FIELDS.map(([k, label]) => form.vitals[k]?.trim() ? `${label}: ${form.vitals[k].trim()}` : null).filter(Boolean);
+    if (parts.length) lines.push('\nVITALS\n' + parts.join(' | '));
+  };
+  for (const sec of spec.sections) {
+    if (form.visitMode === 'followup' && sec.initialOnly) continue;
+    const s = form.sections[sec.key];
+    const items = [];
+    if (s.normalExam && sec.normalText) items.push(sec.normalText);
+    if (sec.hasIncidentDate && form.incidentDate?.trim()) items.push('Date / time: ' + form.incidentDate.trim());
+    if (s.checks.length) items.push((sec.checksLabel ? sec.checksLabel + ': ' : 'Checked: ') + s.checks.join('; '));
+    if (sec.hasAmple && form.ample) {
+      for (const [k, label] of AMPLE_FIELDS) {
+        const val = (form.ample[k] || '').trim();
+        if (val) items.push(`${label}: ${val}`);
+      }
+    }
+    if (sec.hasTfiGuide) {
+      const n = form.neonatal;
+      const wt = getWorkingWeightGrams(form);
+      const bIdx = n.selectedBandIdx !== null && n.selectedBandIdx !== undefined ? n.selectedBandIdx : getBandIndexForWeight(wt);
+      const dIdx = n.selectedDayIdx !== null && n.selectedDayIdx !== undefined ? n.selectedDayIdx : getDayIndexForDol(n.dol);
+      if (bIdx !== null && dIdx !== null) {
+        const bandRow = TFI_GUIDANCE[bIdx];
+        const tfiStr = bandRow.days[dIdx];
+        const parsed = parseTfiMlPerKg(tfiStr);
+        let tfiLine = `TFI selected: ${bandRow.band}, Day ${dIdx + 1} = ${tfiStr} mL/kg/day`;
+        if (wt !== null && parsed) {
+          const wtKg = wt / 1000;
+          const minDay = (wtKg * parsed.min).toFixed(1);
+          const maxDay = (wtKg * parsed.max).toFixed(1);
+          const minHr = (wtKg * parsed.min / 24).toFixed(2);
+          const maxHr = (wtKg * parsed.max / 24).toFixed(2);
+          tfiLine += parsed.min === parsed.max
+            ? ` (${minDay} mL/day; ${minHr} mL/hr using ${wt} g)`
+            : ` (${minDay}–${maxDay} mL/day; ${minHr}–${maxHr} mL/hr using ${wt} g)`;
+        }
+        items.push(tfiLine);
+      }
+    }
+    if (sec.hasSupport && form.support) {
+      const sup = form.support;
+      const sp = [sup.mode];
+      if (sup.settings?.trim()) sp.push('Settings: ' + sup.settings.trim());
+      if (sup.duration?.trim()) sp.push('Duration: ' + sup.duration.trim());
+      if (sup.mode !== 'None / Room air' || sup.settings?.trim() || sup.duration?.trim()) {
+        items.push('Respiratory support: ' + sp.join(' | '));
+      }
+    }
+    sec.questions.forEach((q, idx) => {
+      const val = (s.questions[idx] || '').trim();
+      if (val) items.push(q + ': ' + val);
+    });
+    if (sec.hasAbxCalc) {
+      const n = form.neonatal;
+      const wt = getWorkingWeightGrams(form);
+      const wtKg = wt !== null ? wt / 1000 : null;
+      const abx = [];
+      if (n.includeAmpicillin) abx.push(`Ampicillin 50 mg/kg${wtKg !== null ? ` = ${(wtKg * 50).toFixed(1)} mg/dose` : ''}`);
+      if (n.includeGentamicin) abx.push(`Gentamicin 5 mg/kg${wtKg !== null ? ` = ${(wtKg * 5).toFixed(1)} mg/dose` : ''}`);
+      if (abx.length) items.push('Antibiotics: ' + abx.join('; '));
+    }
+    if (sec.hasConsiderPrompts && form.consider.length) {
+      items.push('Doctor to consider: ' + form.consider.join('; '));
+    }
+    if (items.length) lines.push('\n' + sec.heading.toUpperCase() + '\n' + items.join('\n'));
+    if (sec.afterHistory) emitVitals();
+  }
+  lines.push('\n[Blank fields = not documented, not normal. Clinician to verify before EHR entry.]');
+  noteEl.value = lines.join('\n');
+}
+function getFilteredLog() {
+  const q = logFilterQuery.trim().toLowerCase();
+  if (!q) return state.log;
+  return state.log.filter(row => ['timestamp','name','age','service','visit','clinician','summary'].some(k => String(row[k] || '').toLowerCase().includes(q)));
+}
+function renderLog() {
+  const filtered = getFilteredLog();
+  logBodyEl.replaceChildren();
+  for (const row of filtered) {
+    const tr = document.createElement('tr');
+    for (const key of ['timestamp','name','age','service','visit','clinician','summary']) {
+      const td = document.createElement('td'); td.textContent = row[key] || ''; tr.append(td);
+    }
+    logBodyEl.append(tr);
+  }
+  logCountEl.textContent = `Showing ${filtered.length} of ${state.log.length}`;
+}
+function csvEscape(v) {
+  let s = String(v ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+for (const [id, key] of [['clinician','clinician'],['timestamp','timestamp'],['patientName','patientName'],['age','age']]) {
+  document.getElementById(id).addEventListener('input', e => { state[key] = e.target.value; manualNoteOverride = false; saveState(); generateNote(); });
+}
+document.getElementById('nowBtn').addEventListener('click', () => {
+  state.timestamp = nowLocalInputValue();
+  document.getElementById('timestamp').value = state.timestamp;
+  manualNoteOverride = false;
+  saveState();
+  generateNote();
+  setStatus('Timestamp set to current date and time.');
+});
+logSearchEl.addEventListener('input', e => { logFilterQuery = e.target.value; renderLog(); });
+document.getElementById('modeInitial').addEventListener('click', () => { currentForm().visitMode = 'initial'; manualNoteOverride = false; saveState(); render(); });
+document.getElementById('modeFollowup').addEventListener('click', () => { currentForm().visitMode = 'followup'; manualNoteOverride = false; saveState(); render(); });
+noteEl.addEventListener('input', () => { manualNoteOverride = true; });
+document.getElementById('regen').addEventListener('click', () => { manualNoteOverride = false; generateNote(); setStatus('Regenerated from checklist.'); });
+document.getElementById('clear').addEventListener('click', () => {
+  if (!confirm('Clear form entries for this patient?')) return;
+  state.forms[state.currentService] = defaultState().forms[state.currentService];
+  state.patientName = ''; state.age = ''; manualNoteOverride = false; saveState(); render(); setStatus('Cleared current form.');
+});
+document.getElementById('purgeStorage').addEventListener('click', () => {
+  if (!confirm('Permanently delete all saved drafts and the Patients seen log from this browser?')) return;
+  localStorage.removeItem(STORAGE_KEY); state = defaultState(); logFilterQuery = ''; logSearchEl.value = ''; manualNoteOverride = false; render(); setStatus('All local browser data purged.');
+});
+document.getElementById('logPatient').addEventListener('click', () => {
+  const form = currentForm();
+  const normalCount = Object.values(form.sections).filter(s => s.normalExam).length;
+  const checkCount = Object.values(form.sections).reduce((acc, s) => acc + s.checks.length, 0) + form.consider.length;
+  const ts = formatTimestamp(state.timestamp || nowLocalInputValue());
+  state.log.unshift({
+    timestamp: ts,
+    name: state.patientName.trim() || '(Unnamed)',
+    age: state.age.trim(),
+    service: state.currentService,
+    visit: SERVICES[state.currentService].supportsVisitMode ? form.visitMode : 'standard',
+    clinician: state.clinician.trim(),
+    summary: `${normalCount} normal exam(s), ${checkCount} item(s) checked`
+  });
+  saveState(); renderLog(); setStatus('Saved to local Patients seen log.');
+});
+document.getElementById('exportCsv').addEventListener('click', () => {
+  const rowsToExport = getFilteredLog();
+  const headers = ['Timestamp','Name','Age','Service','Visit','Clinician','Summary'];
+  const rows = [headers.map(csvEscape).join(','), ...rowsToExport.map(r => [r.timestamp,r.name,r.age,r.service,r.visit,r.clinician,r.summary].map(csvEscape).join(','))];
+  const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `patients_seen_${(state.timestamp || 'log').slice(0,10)}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setStatus(`Exported ${rowsToExport.length} row(s) to Excel-compatible CSV.`);
+});
+document.getElementById('clearLog').addEventListener('click', () => {
+  if (!confirm('Clear the Patients seen log?')) return;
+  state.log = []; saveState(); renderLog(); setStatus('Patients seen log cleared.');
+});
+document.getElementById('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(noteEl.value); setStatus('Copied. Review before pasting into EHR.'); }
+  catch { noteEl.focus(); noteEl.select(); setStatus('Select and copy manually (Ctrl+C).'); }
+});
+document.getElementById('download').addEventListener('click', () => {
+  const blob = new Blob([noteEl.value], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'clinical_note.txt'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000); setStatus('Downloaded text note.');
+});
+// --- Offline Service Worker & Remote Version Check ---
+const updateBannerEl = document.getElementById('updateBanner');
+const updateBannerTextEl = document.getElementById('updateBannerText');
+document.getElementById('reloadUpdateBtn').addEventListener('click', () => {
+  window.location.reload();
+});
+document.getElementById('dismissUpdateBtn').addEventListener('click', () => {
+  updateBannerEl.classList.remove('show');
+});
+async function checkForRemoteUpdate() {
+  if (!navigator.onLine) return;
+  try {
+    const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const remote = await res.json();
+    if (remote.version && remote.version !== LOCAL_APP_VERSION) {
+      const notes = remote.notes ? ` — ${remote.notes}` : '';
+      updateBannerTextEl.textContent = `Update available: v${remote.version} (current: v${LOCAL_APP_VERSION})${notes}. Local drafts stay intact.`;
+      updateBannerEl.classList.add('show');
+    }
+  } catch {}
+}
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => { reg.update(); })
+      .catch(() => {});
+    checkForRemoteUpdate();
+    window.addEventListener('online', checkForRemoteUpdate);
+    setInterval(checkForRemoteUpdate, 15 * 60 * 1000);
+  });
+}
+render();
+</script></body></html>
